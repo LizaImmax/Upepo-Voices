@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Mail, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { mailtoHref } from '@/lib/site';
 
 const NewsletterPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,9 +30,8 @@ const NewsletterPopup = () => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
+    // No newsletter service yet: open the visitor's email app with a subscribe request.
+    window.location.href = mailtoHref('Subscribe me to Upepo Voices', [['Email', email]]);
     setIsSubmitted(true);
     localStorage.setItem('newsletter_subscribed', 'true');
     setIsLoading(false);
@@ -39,7 +39,7 @@ const NewsletterPopup = () => {
     // Close after 3 seconds
     setTimeout(() => {
       setIsOpen(false);
-    }, 3000);
+    }, 8000);
   };
 
   const handleClose = () => {
@@ -160,10 +160,10 @@ const NewsletterPopup = () => {
                     </svg>
                   </motion.div>
                   <h3 className="text-2xl font-display font-bold text-gray-900 dark:text-white mb-2">
-                    You&apos;re all set! 🎉
+                    Press Send to subscribe
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300">
-                    Check your inbox for a confirmation email.
+                    Your email app should have opened with a subscribe request.
                   </p>
                 </div>
               )}

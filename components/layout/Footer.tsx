@@ -16,6 +16,7 @@ const Footer = () => {
       { name: 'Submit Story', href: '/submit' },
       { name: 'Contact', href: '/contact' },
       { name: 'Privacy Policy', href: '/privacy' },
+      { name: 'Publication release', href: '/release' },
     ],
   };
 
