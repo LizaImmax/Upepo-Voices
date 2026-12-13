@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Mail, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { CONTACT_EMAIL, mailtoHref } from '@/lib/site';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');
@@ -13,12 +14,11 @@ const Newsletter = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Placeholder - replace with actual newsletter API
-    setTimeout(() => {
-      setIsSubscribed(true);
-      setIsSubmitting(false);
-      setEmail('');
-    }, 1500);
+    // No newsletter service yet: open the visitor's email app with a subscribe request.
+    window.location.href = mailtoHref('Subscribe me to Upepo Voices', [['Email', email]]);
+    setIsSubscribed(true);
+    setIsSubmitting(false);
+    setEmail('');
   };
 
   return (
@@ -88,8 +88,8 @@ const Newsletter = () => {
               className="bg-white/10 backdrop-blur-sm rounded-2xl p-8"
             >
               <div className="text-5xl mb-4">🎉</div>
-              <h3 className="text-2xl font-display font-bold mb-2">Welcome to Upepo Voices!</h3>
-              <p className="text-primary-100">Check your inbox to confirm your subscription.</p>
+              <h3 className="text-2xl font-display font-bold mb-2">Press Send to subscribe</h3>
+              <p className="text-primary-100">Your email app should have opened with a subscribe request. If nothing opened, write to {CONTACT_EMAIL}.</p>
             </motion.div>
           )}
         </motion.div>
