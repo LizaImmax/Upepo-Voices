@@ -7,69 +7,9 @@ export const metadata: Metadata = {
   description: 'Read inspiring stories from cloud and tech professionals sharing their journeys, challenges, and triumphs.',
 };
 
-// Sample stories data
-const stories = [
-  {
-    id: 1,
-    title: 'From Junior Dev to Cloud Architect: A 5-Year Journey',
-    excerpt: 'How I navigated the transition from traditional development to cloud engineering, and the lessons learned along the way.',
-    author: 'Sarah Mitchell',
-    date: '2024-11-10',
-    category: 'Spotlight',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
-    readTime: '8 min',
-  },
-  {
-    id: 2,
-    title: 'Building Resilient Systems: Lessons from Production Failures',
-    excerpt: 'Real-world stories of outages, incident response, and how failures shaped our approach to system design.',
-    author: 'Marcus Chen',
-    date: '2024-11-08',
-    category: 'Tech Insights',
-    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800',
-    readTime: '12 min',
-  },
-  {
-    id: 3,
-    title: 'The Human Side of DevOps: Fostering Collaboration',
-    excerpt: 'Beyond tools and automation — how to build a culture where developers and operations teams thrive together.',
-    author: 'Amara Okafor',
-    date: '2024-11-05',
-    category: 'Interview',
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800',
-    readTime: '10 min',
-  },
-  {
-    id: 4,
-    title: "Breaking Into Tech: A Self-Taught Developer's Story",
-    excerpt: 'My path from non-technical background to landing my first dev role, without a CS degree.',
-    author: 'James Rodriguez',
-    date: '2024-11-03',
-    category: 'Spotlight',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800',
-    readTime: '15 min',
-  },
-  {
-    id: 5,
-    title: 'Migrating a Monolith to Microservices: Our Journey',
-    excerpt: 'Lessons learned from breaking down a 10-year-old monolithic application into microservices.',
-    author: 'Priya Sharma',
-    date: '2024-10-28',
-    category: 'Tech Insights',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
-    readTime: '14 min',
-  },
-  {
-    id: 6,
-    title: 'Leading with Empathy: My First Year as Engineering Manager',
-    excerpt: 'The challenges and rewards of transitioning from individual contributor to people leadership.',
-    author: 'Alex Thompson',
-    date: '2024-10-25',
-    category: 'Interview',
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800',
-    readTime: '11 min',
-  },
-];
+
+// Add real stories here (or load them from Sanity). No sample people or numbers.
+const stories: { id: number; title: string; excerpt: string; author: string; date: string; category: string; image: string; readTime: string }[] = [];
 
 const categories = ['All', 'Spotlight', 'Interview', 'Tech Insights', 'Community'];
 
@@ -88,7 +28,7 @@ export default function StoriesPage() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-3 mb-12 justify-center">
+        {stories.length > 0 && <div className="flex flex-wrap items-center gap-3 mb-12 justify-center">
           <Filter className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           {categories.map((category) => (
             <button
@@ -102,8 +42,18 @@ export default function StoriesPage() {
               {category}
             </button>
           ))}
-        </div>
+        </div>}
 
+        {/* Shown until the first real stories are published */}
+        {stories.length === 0 && (
+          <div className="card p-10 text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-2xl font-display font-bold mb-3 text-gray-900 dark:text-white">The first stories are on their way</h2>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
+              Upepo Voices is just getting started. Be one of the first to share your journey with the community.
+            </p>
+            <Link href="/submit" className="btn-primary">Share your story</Link>
+          </div>
+        )}
         {/* Stories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {stories.map((story) => (
@@ -148,12 +98,6 @@ export default function StoriesPage() {
           ))}
         </div>
 
-        {/* Load More */}
-        <div className="text-center mt-12">
-          <button className="btn-secondary">
-            Load More Stories
-          </button>
-        </div>
       </div>
     </div>
   );

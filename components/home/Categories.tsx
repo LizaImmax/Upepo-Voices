@@ -12,7 +12,6 @@ const Categories = () => {
       description: 'Deep dives with tech professionals sharing their experiences, challenges, and triumphs.',
       href: '/stories?category=interviews',
       color: 'from-purple-500 to-indigo-600',
-      count: '45+ stories',
     },
     {
       icon: Mic,
@@ -20,7 +19,6 @@ const Categories = () => {
       description: '"From Cloud to Code" - Audio journeys exploring the intersection of technology and humanity.',
       href: '/podcasts',
       color: 'from-indigo-500 to-violet-600',
-      count: '50+ episodes',
     },
     {
       icon: Video,
@@ -28,7 +26,6 @@ const Categories = () => {
       description: 'Themed discussions on security, architecture, DevOps, and emerging cloud technologies.',
       href: '/tech-talks',
       color: 'from-violet-500 to-purple-600',
-      count: '25+ talks',
     },
     {
       icon: Star,
@@ -36,7 +33,6 @@ const Categories = () => {
       description: 'Personal journeys, career advice, and inspiring paths from developers to cloud architects.',
       href: '/stories?category=spotlight',
       color: 'from-fuchsia-500 to-purple-600',
-      count: '30+ spotlights',
     },
     {
       icon: Users,
@@ -44,7 +40,6 @@ const Categories = () => {
       description: 'Celebrating contributors, learners, and changemakers in the tech ecosystem.',
       href: '/community',
       color: 'from-pink-500 to-indigo-600',
-      count: '1000+ members',
     },
   ];
 
@@ -93,7 +88,7 @@ const Categories = () => {
                   
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-primary-600">
-                      {category.count}
+                      Explore
                     </span>
                     <ArrowRight className="w-5 h-5 text-primary-600 group-hover:translate-x-2 transition-transform" />
                   </div>
