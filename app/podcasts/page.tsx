@@ -7,48 +7,9 @@ export const metadata: Metadata = {
   description: 'From Cloud to Code - Audio journeys exploring the intersection of technology and humanity.',
 };
 
-const podcasts = [
-  {
-    id: 1,
-    title: 'Scaling Teams and Infrastructure with Kubernetes',
-    description: 'A conversation with a platform engineering lead about their journey orchestrating containerized workloads at scale.',
-    episode: 'Episode 42',
-    duration: '45:32',
-    guest: 'Dr. James Rodriguez',
-    releaseDate: 'November 9, 2024',
-    coverImage: 'https://images.unsplash.com/photo-1590069261209-f8e0b8b4a1d6?w=400',
-  },
-  {
-    id: 2,
-    title: 'Security First: Building Trust in Cloud Applications',
-    description: 'Exploring zero-trust architecture, identity management, and the evolving landscape of cloud security.',
-    episode: 'Episode 41',
-    duration: '52:18',
-    guest: 'Priya Sharma',
-    releaseDate: 'November 2, 2024',
-    coverImage: 'https://images.unsplash.com/photo-1589149098258-3e9102cd63d3?w=400',
-  },
-  {
-    id: 3,
-    title: 'From Monolith to Microservices: A Transformation Story',
-    description: 'Real experiences and lessons from migrating legacy systems to modern microservices architecture.',
-    episode: 'Episode 40',
-    duration: '48:15',
-    guest: 'Marcus Chen',
-    releaseDate: 'October 26, 2024',
-    coverImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400',
-  },
-  {
-    id: 4,
-    title: 'The Future of Serverless Computing',
-    description: 'Discussing trends, best practices, and real-world use cases for serverless architectures.',
-    episode: 'Episode 39',
-    duration: '41:22',
-    guest: 'Sarah Mitchell',
-    releaseDate: 'October 19, 2024',
-    coverImage: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400',
-  },
-];
+
+// Add real podcasts here (or load them from Sanity). No sample people or numbers.
+const podcasts: { id: number; title: string; description: string; episode: string; duration: string; guest: string; releaseDate: string; coverImage: string }[] = [];
 
 export default function PodcastsPage() {
   return (
@@ -66,6 +27,17 @@ export default function PodcastsPage() {
             Audio journeys exploring the intersection of technology, innovation, and the people who make it happen.
           </p>
         </div>
+
+        {/* Shown until the first real episodes are published */}
+        {podcasts.length === 0 && (
+          <div className="card p-10 text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-2xl font-display font-bold mb-3 text-gray-900 dark:text-white">The first episodes are on their way</h2>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
+              Upepo Voices is just getting started. Have an idea, or want to be a guest? Tell us.
+            </p>
+            <Link href="/submit" className="btn-primary">Suggest a topic</Link>
+          </div>
+        )}
 
         {/* Podcasts List */}
         <div className="max-w-4xl mx-auto space-y-6">

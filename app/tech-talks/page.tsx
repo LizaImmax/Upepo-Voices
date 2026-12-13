@@ -7,63 +7,9 @@ export const metadata: Metadata = {
   description: 'Themed discussions on security, architecture, DevOps, and emerging cloud technologies.',
 };
 
-const techTalks = [
-  {
-    id: 1,
-    title: 'Microservices Architecture: When and How to Use It',
-    description: 'Understanding when microservices make sense for your project, common pitfalls, and best practices for implementation.',
-    speaker: 'Sarah Mitchell',
-    duration: '35:45',
-    views: '12.5K',
-    date: 'November 8, 2024',
-    thumbnail: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800',
-    tags: ['Architecture', 'Microservices', 'Best Practices'],
-  },
-  {
-    id: 2,
-    title: 'CI/CD Best Practices for Modern Teams',
-    description: 'Automating your deployment pipeline with confidence, from testing strategies to zero-downtime deployments.',
-    speaker: 'Marcus Chen',
-    duration: '42:30',
-    views: '18.2K',
-    date: 'November 1, 2024',
-    thumbnail: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800',
-    tags: ['DevOps', 'CI/CD', 'Automation'],
-  },
-  {
-    id: 3,
-    title: 'Zero Trust Security in Cloud Environments',
-    description: 'Implementing zero trust principles, identity-based access control, and securing modern cloud infrastructure.',
-    speaker: 'Priya Sharma',
-    duration: '38:15',
-    views: '15.8K',
-    date: 'October 25, 2024',
-    thumbnail: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800',
-    tags: ['Security', 'Cloud', 'Zero Trust'],
-  },
-  {
-    id: 4,
-    title: 'Kubernetes Networking Deep Dive',
-    description: 'Understanding pods, services, ingress, and network policies in Kubernetes clusters.',
-    speaker: 'Dr. James Rodriguez',
-    duration: '45:20',
-    views: '22.1K',
-    date: 'October 18, 2024',
-    thumbnail: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800',
-    tags: ['Kubernetes', 'Networking', 'Infrastructure'],
-  },
-  {
-    id: 5,
-    title: 'Observability: Monitoring, Logging, and Tracing',
-    description: 'Building comprehensive observability into your applications with modern tools and practices.',
-    speaker: 'Alex Thompson',
-    duration: '40:10',
-    views: '14.3K',
-    date: 'October 11, 2024',
-    thumbnail: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
-    tags: ['Observability', 'Monitoring', 'Best Practices'],
-  },
-];
+
+// Add real techTalks here (or load them from Sanity). No sample people or numbers.
+const techTalks: { id: number; title: string; description: string; speaker: string; duration: string; views: string; date: string; thumbnail: string; tags: string[] }[] = [];
 
 export default function TechTalksPage() {
   return (
@@ -81,6 +27,17 @@ export default function TechTalksPage() {
             Deep dives into security, architecture, DevOps, and emerging technologies with industry experts.
           </p>
         </div>
+
+        {/* Shown until the first real tech talks are published */}
+        {techTalks.length === 0 && (
+          <div className="card p-10 text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-2xl font-display font-bold mb-3 text-gray-900 dark:text-white">The first tech talks are on their way</h2>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
+              Upepo Voices is just getting started. Have an idea, or want to be a guest? Tell us.
+            </p>
+            <Link href="/submit" className="btn-primary">Suggest a topic</Link>
+          </div>
+        )}
 
         {/* Tech Talks Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
